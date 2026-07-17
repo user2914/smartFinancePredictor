@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Finance Predictor | AI-Powered Financial Management</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/index.html">
+                <i class="fa-solid fa-chart-line text-primary-gradient me-2"></i>SmartFinance
+            </a>
+            <button class="navbar-toggler" type="Exception" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How it Works</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-outline-light rounded-pill px-4" href="/login.html">Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-primary-gradient rounded-pill px-4" href="/register.html">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center text-light d-flex align-items-center">
+        <div class="container position-relative z-index-1">
+            <h1 class="display-3 fw-bold mb-4 slide-up">Take Control of Your <br> <span class="text-gradient">Financial Future</span></h1>
+            <p class="lead mb-5 slide-up delay-1">AI-powered insights to track your expenses, optimize your budget, and predict your financial health.</p>
+            <div class="slide-up delay-2">
+                <a href="/register.html" class="btn btn-primary-gradient btn-lg rounded-pill px-5 py-3 me-3 fw-bold">Start Free Trial</a>
+                <a href="#features" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 fw-bold">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-bg-overlay"></div>
+        <div class="animated-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-dark text-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Why Choose SmartFinance?</h2>
+                <p class="text-muted">Everything you need to manage your money in one place.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card p-4 rounded-4 text-center h-100">
+                        <div class="icon-wrapper mb-3 mx-auto">
+                            <i class="fa-solid fa-wallet fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold">Expense Tracking</h4>
+                        <p class="text-muted">Automatically categorize and track every penny you spend.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 rounded-4 text-center h-100">
+                        <div class="icon-wrapper mb-3 mx-auto">
+                            <i class="fa-solid fa-brain fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold">AI Predictions</h4>
+                        <p class="text-muted">Forecast your future expenses and savings using Machine Learning.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card p-4 rounded-4 text-center h-100">
+                        <div class="icon-wrapper mb-3 mx-auto">
+                            <i class="fa-solid fa-chart-pie fa-2x"></i>
+                        </div>
+                        <h4 class="fw-bold">Smart Budgets</h4>
+                        <p class="text-muted">Set limits and get real-time alerts before you overspend.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-light py-4 text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Smart Finance Predictor. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple authentication check to redirect logged-in users to dashboard
+        if (localStorage.getItem('token')) {
+            window.location.href = '/dashboard.html';
+        }
+    </script>
+</body>
+</html>

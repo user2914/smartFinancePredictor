@@ -1,0 +1,782 @@
+2026-07-17 09:35:45 [SmartFinanceHikariPool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - SmartFinanceHikariPool - Thread starvation or clock leap detected (housekeeper delta=21h9m46s79ms114µs).
+2026-07-17 09:35:53 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.currency,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-07-17 09:35:53 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.description,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-17 09:35:53 [http-nio-8080-exec-2] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        p1_0.id,
+        p1_0.algorithm_used,
+        p1_0.confidence_score,
+        p1_0.created_at,
+        p1_0.predicted_expense,
+        p1_0.predicted_income,
+        p1_0.predicted_savings,
+        p1_0.target_month,
+        p1_0.target_year,
+        p1_0.user_id 
+    from
+        prediction p1_0 
+    where
+        p1_0.user_id=? 
+    order by
+        p1_0.target_year desc,
+        p1_0.target_month desc 
+    limit
+        ?
+2026-07-17 09:35:54 [http-nio-8080-exec-10] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.]
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.currency,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.description,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        COALESCE(SUM(i.amount), 0) 
+    FROM
+        Income i 
+    WHERE
+        i.user.id = :userId */ select
+            coalesce(sum(i1_0.amount), 0) 
+        from
+            income i1_0 
+        where
+            i1_0.user_id=?
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        COALESCE(SUM(e.amount), 0) 
+    FROM
+        Expense e 
+    WHERE
+        e.user.id = :userId */ select
+            coalesce(sum(e1_0.amount), 0) 
+        from
+            expense e1_0 
+        where
+            e1_0.user_id=?
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        COALESCE(SUM(i.amount), 0) 
+    FROM
+        Income i 
+    WHERE
+        i.user.id = :userId 
+        AND MONTH(i.incomeDate) = :month 
+        AND YEAR(i.incomeDate) = :year */ select
+            coalesce(sum(i1_0.amount), 0) 
+        from
+            income i1_0 
+        where
+            i1_0.user_id=? 
+            and month(i1_0.income_date)=? 
+            and year(i1_0.income_date)=?
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        COALESCE(SUM(e.amount), 0) 
+    FROM
+        Expense e 
+    WHERE
+        e.user.id = :userId 
+        AND MONTH(e.expenseDate) = :month 
+        AND YEAR(e.expenseDate) = :year */ select
+            coalesce(sum(e1_0.amount), 0) 
+        from
+            expense e1_0 
+        where
+            e1_0.user_id=? 
+            and month(e1_0.expense_date)=? 
+            and year(e1_0.expense_date)=?
+2026-07-17 09:35:55 [http-nio-8080-exec-9] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.]
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        b 
+    FROM
+        Budget b 
+    WHERE
+        b.user.id = :userId 
+        AND b.month = :month 
+        AND b.year = :year 
+    ORDER BY
+        b.category ASC */ select
+            b1_0.id,
+            b1_0.category,
+            b1_0.created_at,
+            b1_0.limit_amount,
+            b1_0.month,
+            b1_0.spent_amount,
+            b1_0.status,
+            b1_0.updated_at,
+            b1_0.user_id,
+            b1_0.year 
+        from
+            budget b1_0 
+        where
+            b1_0.user_id=? 
+            and b1_0.month=? 
+            and b1_0.year=? 
+        order by
+            b1_0.category
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and not(n1_0.is_read)
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        i1_0.id,
+        i1_0.amount,
+        i1_0.category,
+        i1_0.created_at,
+        i1_0.description,
+        i1_0.income_date,
+        i1_0.title,
+        i1_0.updated_at,
+        i1_0.user_id 
+    from
+        income i1_0 
+    where
+        i1_0.user_id=? 
+    order by
+        i1_0.income_date desc 
+    limit
+        ?
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        e1_0.id,
+        e1_0.amount,
+        e1_0.category,
+        e1_0.created_at,
+        e1_0.description,
+        e1_0.expense_date,
+        e1_0.title,
+        e1_0.updated_at,
+        e1_0.user_id 
+    from
+        expense e1_0 
+    where
+        e1_0.user_id=? 
+    order by
+        e1_0.expense_date desc 
+    limit
+        ?
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        YEAR(i.incomeDate),
+        MONTH(i.incomeDate),
+        SUM(i.amount) 
+    FROM
+        Income i 
+    WHERE
+        i.user.id = :userId 
+    GROUP BY
+        YEAR(i.incomeDate),
+        MONTH(i.incomeDate) 
+    ORDER BY
+        YEAR(i.incomeDate),
+        MONTH(i.incomeDate) */ select
+            year(i1_0.income_date),
+            month(i1_0.income_date),
+            sum(i1_0.amount) 
+        from
+            income i1_0 
+        where
+            i1_0.user_id=? 
+        group by
+            year(i1_0.income_date),
+            month(i1_0.income_date) 
+        order by
+            year(i1_0.income_date),
+            month(i1_0.income_date)
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        YEAR(e.expenseDate),
+        MONTH(e.expenseDate),
+        SUM(e.amount) 
+    FROM
+        Expense e 
+    WHERE
+        e.user.id = :userId 
+    GROUP BY
+        YEAR(e.expenseDate),
+        MONTH(e.expenseDate) 
+    ORDER BY
+        YEAR(e.expenseDate),
+        MONTH(e.expenseDate) */ select
+            year(e1_0.expense_date),
+            month(e1_0.expense_date),
+            sum(e1_0.amount) 
+        from
+            expense e1_0 
+        where
+            e1_0.user_id=? 
+        group by
+            year(e1_0.expense_date),
+            month(e1_0.expense_date) 
+        order by
+            year(e1_0.expense_date),
+            month(e1_0.expense_date)
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        e.category,
+        SUM(e.amount) 
+    FROM
+        Expense e 
+    WHERE
+        e.user.id = :userId 
+    GROUP BY
+        e.category 
+    ORDER BY
+        SUM(e.amount) DESC */ select
+            e1_0.category,
+            sum(e1_0.amount) 
+        from
+            expense e1_0 
+        where
+            e1_0.user_id=? 
+        group by
+            e1_0.category 
+        order by
+            sum(e1_0.amount) desc
+2026-07-17 09:35:55 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        b 
+    FROM
+        Budget b 
+    WHERE
+        b.user.id = :userId 
+        AND b.month = :month 
+        AND b.year = :year 
+    ORDER BY
+        b.category ASC */ select
+            b1_0.id,
+            b1_0.category,
+            b1_0.created_at,
+            b1_0.limit_amount,
+            b1_0.month,
+            b1_0.spent_amount,
+            b1_0.status,
+            b1_0.updated_at,
+            b1_0.user_id,
+            b1_0.year 
+        from
+            budget b1_0 
+        where
+            b1_0.user_id=? 
+            and b1_0.month=? 
+            and b1_0.year=? 
+        order by
+            b1_0.category
+2026-07-17 09:36:01 [http-nio-8080-exec-7] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.]
+2026-07-17 09:36:03 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.currency,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-07-17 09:36:03 [http-nio-8080-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.description,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.currency,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.description,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        COALESCE(SUM(i.amount), 0) 
+    FROM
+        Income i 
+    WHERE
+        i.user.id = :userId */ select
+            coalesce(sum(i1_0.amount), 0) 
+        from
+            income i1_0 
+        where
+            i1_0.user_id=?
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        COALESCE(SUM(e.amount), 0) 
+    FROM
+        Expense e 
+    WHERE
+        e.user.id = :userId */ select
+            coalesce(sum(e1_0.amount), 0) 
+        from
+            expense e1_0 
+        where
+            e1_0.user_id=?
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        COALESCE(SUM(i.amount), 0) 
+    FROM
+        Income i 
+    WHERE
+        i.user.id = :userId 
+        AND MONTH(i.incomeDate) = :month 
+        AND YEAR(i.incomeDate) = :year */ select
+            coalesce(sum(i1_0.amount), 0) 
+        from
+            income i1_0 
+        where
+            i1_0.user_id=? 
+            and month(i1_0.income_date)=? 
+            and year(i1_0.income_date)=?
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        COALESCE(SUM(e.amount), 0) 
+    FROM
+        Expense e 
+    WHERE
+        e.user.id = :userId 
+        AND MONTH(e.expenseDate) = :month 
+        AND YEAR(e.expenseDate) = :year */ select
+            coalesce(sum(e1_0.amount), 0) 
+        from
+            expense e1_0 
+        where
+            e1_0.user_id=? 
+            and month(e1_0.expense_date)=? 
+            and year(e1_0.expense_date)=?
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        b 
+    FROM
+        Budget b 
+    WHERE
+        b.user.id = :userId 
+        AND b.month = :month 
+        AND b.year = :year 
+    ORDER BY
+        b.category ASC */ select
+            b1_0.id,
+            b1_0.category,
+            b1_0.created_at,
+            b1_0.limit_amount,
+            b1_0.month,
+            b1_0.spent_amount,
+            b1_0.status,
+            b1_0.updated_at,
+            b1_0.user_id,
+            b1_0.year 
+        from
+            budget b1_0 
+        where
+            b1_0.user_id=? 
+            and b1_0.month=? 
+            and b1_0.year=? 
+        order by
+            b1_0.category
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        count(n1_0.id) 
+    from
+        notifications n1_0 
+    where
+        n1_0.user_id=? 
+        and not(n1_0.is_read)
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        i1_0.id,
+        i1_0.amount,
+        i1_0.category,
+        i1_0.created_at,
+        i1_0.description,
+        i1_0.income_date,
+        i1_0.title,
+        i1_0.updated_at,
+        i1_0.user_id 
+    from
+        income i1_0 
+    where
+        i1_0.user_id=? 
+    order by
+        i1_0.income_date desc 
+    limit
+        ?
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        e1_0.id,
+        e1_0.amount,
+        e1_0.category,
+        e1_0.created_at,
+        e1_0.description,
+        e1_0.expense_date,
+        e1_0.title,
+        e1_0.updated_at,
+        e1_0.user_id 
+    from
+        expense e1_0 
+    where
+        e1_0.user_id=? 
+    order by
+        e1_0.expense_date desc 
+    limit
+        ?
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        YEAR(i.incomeDate),
+        MONTH(i.incomeDate),
+        SUM(i.amount) 
+    FROM
+        Income i 
+    WHERE
+        i.user.id = :userId 
+    GROUP BY
+        YEAR(i.incomeDate),
+        MONTH(i.incomeDate) 
+    ORDER BY
+        YEAR(i.incomeDate),
+        MONTH(i.incomeDate) */ select
+            year(i1_0.income_date),
+            month(i1_0.income_date),
+            sum(i1_0.amount) 
+        from
+            income i1_0 
+        where
+            i1_0.user_id=? 
+        group by
+            year(i1_0.income_date),
+            month(i1_0.income_date) 
+        order by
+            year(i1_0.income_date),
+            month(i1_0.income_date)
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        YEAR(e.expenseDate),
+        MONTH(e.expenseDate),
+        SUM(e.amount) 
+    FROM
+        Expense e 
+    WHERE
+        e.user.id = :userId 
+    GROUP BY
+        YEAR(e.expenseDate),
+        MONTH(e.expenseDate) 
+    ORDER BY
+        YEAR(e.expenseDate),
+        MONTH(e.expenseDate) */ select
+            year(e1_0.expense_date),
+            month(e1_0.expense_date),
+            sum(e1_0.amount) 
+        from
+            expense e1_0 
+        where
+            e1_0.user_id=? 
+        group by
+            year(e1_0.expense_date),
+            month(e1_0.expense_date) 
+        order by
+            year(e1_0.expense_date),
+            month(e1_0.expense_date)
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        e.category,
+        SUM(e.amount) 
+    FROM
+        Expense e 
+    WHERE
+        e.user.id = :userId 
+    GROUP BY
+        e.category 
+    ORDER BY
+        SUM(e.amount) DESC */ select
+            e1_0.category,
+            sum(e1_0.amount) 
+        from
+            expense e1_0 
+        where
+            e1_0.user_id=? 
+        group by
+            e1_0.category 
+        order by
+            sum(e1_0.amount) desc
+2026-07-17 09:36:03 [http-nio-8080-exec-2] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.]
+2026-07-17 09:36:03 [http-nio-8080-exec-10] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        b 
+    FROM
+        Budget b 
+    WHERE
+        b.user.id = :userId 
+        AND b.month = :month 
+        AND b.year = :year 
+    ORDER BY
+        b.category ASC */ select
+            b1_0.id,
+            b1_0.category,
+            b1_0.created_at,
+            b1_0.limit_amount,
+            b1_0.month,
+            b1_0.spent_amount,
+            b1_0.status,
+            b1_0.updated_at,
+            b1_0.user_id,
+            b1_0.year 
+        from
+            budget b1_0 
+        where
+            b1_0.user_id=? 
+            and b1_0.month=? 
+            and b1_0.year=? 
+        order by
+            b1_0.category
+2026-07-17 09:36:14 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.currency,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-07-17 09:36:14 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.description,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-17 09:36:14 [http-nio-8080-exec-8] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        i1_0.id,
+        i1_0.amount,
+        i1_0.category,
+        i1_0.created_at,
+        i1_0.description,
+        i1_0.income_date,
+        i1_0.title,
+        i1_0.updated_at,
+        i1_0.user_id 
+    from
+        income i1_0 
+    where
+        i1_0.user_id=? 
+    order by
+        i1_0.income_date desc 
+    limit
+        ?
+2026-07-17 09:36:14 [http-nio-8080-exec-1] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.]
+2026-07-17 09:36:15 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.currency,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-07-17 09:36:15 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.currency,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.phone,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-07-17 09:36:15 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.description,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-17 09:36:15 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.description,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-07-17 09:36:15 [http-nio-8080-exec-5] DEBUG org.hibernate.SQL - 
+    /* <criteria> */ select
+        b1_0.id,
+        b1_0.category,
+        b1_0.created_at,
+        b1_0.limit_amount,
+        b1_0.month,
+        b1_0.spent_amount,
+        b1_0.status,
+        b1_0.updated_at,
+        b1_0.user_id,
+        b1_0.year 
+    from
+        budget b1_0 
+    where
+        b1_0.user_id=?
+2026-07-17 09:36:15 [http-nio-8080-exec-3] DEBUG org.hibernate.SQL - 
+    /* SELECT
+        b 
+    FROM
+        Budget b 
+    WHERE
+        b.user.id = :userId 
+        AND b.month = :month 
+        AND b.year = :year 
+    ORDER BY
+        b.category ASC */ select
+            b1_0.id,
+            b1_0.category,
+            b1_0.created_at,
+            b1_0.limit_amount,
+            b1_0.month,
+            b1_0.spent_amount,
+            b1_0.status,
+            b1_0.updated_at,
+            b1_0.user_id,
+            b1_0.year 
+        from
+            budget b1_0 
+        where
+            b1_0.user_id=? 
+            and b1_0.month=? 
+            and b1_0.year=? 
+        order by
+            b1_0.category
+2026-07-17 09:36:15 [http-nio-8080-exec-8] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico.]
+2026-07-17 10:48:40 [SmartFinanceHikariPool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - SmartFinanceHikariPool - Thread starvation or clock leap detected (housekeeper delta=32m24s604ms363µs600ns).
+2026-07-17 11:15:22 [SmartFinanceHikariPool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - SmartFinanceHikariPool - Thread starvation or clock leap detected (housekeeper delta=9m6s492ms817µs800ns).
+2026-07-17 11:23:03 [SmartFinanceHikariPool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - SmartFinanceHikariPool - Thread starvation or clock leap detected (housekeeper delta=5m10s724ms544µs600ns).
+2026-07-17 13:22:00 [SmartFinanceHikariPool housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - SmartFinanceHikariPool - Thread starvation or clock leap detected (housekeeper delta=1h58m56s398ms477µs900ns).
